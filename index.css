@@ -1,0 +1,13 @@
+body {
+  padding: 1rem;
+}
+
+.bank output {
+  border: 1px solid #ccc;
+  padding: 1ch;
+  border-radius: 0.5rem;
+  display: inline-block; /* so boxes only stretch as wide as their content */
+  min-width: 1rem;
+  margin: 1rem;
+  gap: 1ch;
+}

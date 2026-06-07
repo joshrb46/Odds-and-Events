@@ -34,3 +34,67 @@ If you're done early, try to implement one or more of the following features:
 ## Submission
 
 Please submit the link to your public GitHub repository.
+
+// === State ===
+// 3 number arrays
+const bank = [];
+const odds = [];
+const evens = [];
+// === Component ===
+
+/\*
+NumberForm
+
+<form>
+<input type="number">
+<buttons>Add number</button>
+</form>
+on submit: add number to the bank
+
+<button>Sort 1</button>
+on click: sort 1 number
+
+<button>Sort all</button>
+on click: sort all numbers
+
+Numbers
+I want the title to change & the numbers to be different
+
+<h2>{title}</h2>
+in the paragraph, each number from the array should turn into 
+an element &space out a bit
+<p>{each number in array -> <span>{number}</span}</p>
+*/
+
+// === Render ===
+/\*
+
+<h1>Odds and Events</h1>
+
+<NumberForm/>
+<form> with 1 input & 3 buttons
+input: add a number to the bank
+1. button ^ do that
+2. move a number from bank to etiher odd/even
+3. move all numbers from bank to either odd/even
+
+<Numbers/>
+<h2>{title}</h2>
+{numbers array}
+
+<Numbers
+title=Bank
+numbers=[72, 101]
+/>
+
+<Numbers
+    title=Odds
+    numbers=[1,5,3,7,9,99]
+/>
+
+<Numbers
+    title=Evens
+    numbers=[2,4,6,8,10,98]
+/>
+
+\*/
