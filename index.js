@@ -4,11 +4,16 @@ const bank = [];
 const odds = [];
 const evens = [];
 
+//push number onto bank
 function addToBank(number) {
   bank.push(number);
   render();
 }
 
+//number = remove and return first
+//element of bank
+//if the number is even push number onto even
+//else push number to odds
 function sort() {
   const number = bank.shift();
   if (number % 2 === 0) {
@@ -18,11 +23,13 @@ function sort() {
   }
 }
 
+//sorts 1 and renders
 function sortOne() {
   sort();
   render();
 }
 
+//sorts all in bank while its not empty
 function sortAll() {
   while (bank.length) {
     sort();
@@ -32,6 +39,11 @@ function sortAll() {
 
 // === Components ===
 
+//create a form element with:
+//-a number input labeled "Add a number to the bank"
+//-an "Add number" submit button (action= "add")
+//-a "Sort 1" submit button (action = "sortOne")
+//-a "Sort All" submit button (action = "sortAll")
 function NumberForm() {
   const $form = document.createElement("form");
   $form.innerHTML = `
@@ -44,6 +56,13 @@ function NumberForm() {
     <button type="submit" data-action="sortAll"> Sort All</button>
     `;
 
+  //On form submit prevent default behavior read which
+  //action button was clicked
+  //If action is "add": get number value from form input
+  //If number is empty do nothing and return addToBank(number)
+  //Else If action is "sortOne"
+  //Else If action is "sortAll"
+  //return element
   $form.addEventListener("submit", (event) => {
     event.preventDefault();
     const action = event.submitter.dataset.action;
@@ -61,12 +80,21 @@ function NumberForm() {
   return $form;
 }
 
+//create a span element with text content = n
+//return span
 function NumberInBank(n) {
   const $span = document.createElement("span");
   $span.textContent = n;
   return $span;
 }
 
+//create a section element with
+//-a heading showing label
+//-an output area
+//For each number in numbers:
+//create a NumberInBank span
+//place all spans into the output area
+//return section
 function NumberBank(label, numbers) {
   const $bank = document.createElement("section");
   $bank.classList.add("bank");
@@ -82,6 +110,16 @@ function NumberBank(label, numbers) {
 
 // === Render ===
 
+//ge#=t the #app element
+//set its content to:
+// an <h1> heading
+//placeholder for NumberForm
+//placeholder for bank
+//Number bank -placeholder for odds
+//-placeholder for evens
+//repllace each placeholder with its component:
+//NumberForm() , NumberBank("Bank", bank)
+//NumberBank("Odds", odds), NumberBank("Evens", evens)
 function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
