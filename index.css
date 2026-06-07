@@ -6,8 +6,9 @@ body {
   border: 1px solid #ccc;
   padding: 1ch;
   border-radius: 0.5rem;
-  display: inline-block; /* so boxes only stretch as wide as their content */
+  display: flex;
+  flex-wrap: wrap;
   min-width: 1rem;
   margin: 1rem;
-  gap: 1ch;
+  gap: 8px;
 }
